@@ -10,16 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check or unzip VeroBrowser
+      - name: Unzip latest VeroBrowser
         run: |
-          if [ -f "VeroBrowser/app/build.gradle.kts" ]; then
-            echo "Da co san thu muc VeroBrowser, bo qua unzip!"
-          else
-            ZIP=$(ls -t VeroBrowser*.zip 2>/dev/null | head -n 1 || true)
-            if [ -n "$ZIP" ]; then
-              rm -rf VeroBrowser
-              unzip -qo "$ZIP"
-            fi
+          ZIP=$(ls -t VeroBrowser*.zip 2>/dev/null | head -n 1 || true)
+          if [ -n "$ZIP" ]; then
+            echo "Dang giai nen: $ZIP"
+            rm -rf VeroBrowser
+            unzip -qo "$ZIP"
           fi
       - uses: actions/setup-java@v4
         with:
@@ -40,3 +37,4 @@ jobs:
           tag_name: v1-${{ github.run_number }}
           name: VeroBrowser v1.${{ github.run_number }}
           files: VeroBrowser/app/build/outputs/apk/debug/*.apk
+          
