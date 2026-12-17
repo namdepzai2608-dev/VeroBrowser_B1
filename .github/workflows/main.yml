@@ -1,0 +1,36 @@
+name: Build VeroBrowser APK
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip VeroBrowser.zip
+        run: |
+          rm -rf VeroBrowser
+          unzip -qo VeroBrowser.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
+      - name: Build APK
+        run: gradle assembleDebug --no-daemon
+        working-directory: VeroBrowser
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VeroBrowser-apk
+          path: VeroBrowser/app/build/outputs/apk/debug/*.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1-${{ github.run_number }}
+          name: VeroBrowser v1.${{ github.run_number }}
+          files: VeroBrowser/app/build/outputs/apk/debug/*.apk
+          
