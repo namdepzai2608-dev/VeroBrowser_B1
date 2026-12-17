@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer stylized cyan orbit ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M54,24A30,30 0 1,1 26.5,66" />
+    <!-- Crisp white V emblem -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,37L44.5,37L54,62.5L63.5,37L74,37L59.2,73L48.8,73Z" />
+    <!-- Electric cyan speed dot -->
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M30,45A4.5,4.5 0 1,1 29.99,45Z" />
+</vector>
