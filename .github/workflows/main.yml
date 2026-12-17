@@ -10,10 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip VeroBrowser.zip
+      - name: Unzip VeroBrowser
         run: |
+          ZIP=$(ls -t VeroBrowser*.zip | head -n 1)
+          echo "Dang giai nen: $ZIP"
           rm -rf VeroBrowser
-          unzip -qo VeroBrowser.zip
+          unzip -qo "$ZIP"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -33,4 +35,3 @@ jobs:
           tag_name: v1-${{ github.run_number }}
           name: VeroBrowser v1.${{ github.run_number }}
           files: VeroBrowser/app/build/outputs/apk/debug/*.apk
-          
